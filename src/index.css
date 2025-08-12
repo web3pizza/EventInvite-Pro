@@ -521,3 +521,30 @@ label {
   font-size: 1.125rem;
   color: #6b7280;
 }
+
+/* Custom URL Styles */
+.url-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.url-preview span {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.url-preview input {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-weight: 500;
+}
+
+.url-preview input:focus {
+  box-shadow: none;
+}
