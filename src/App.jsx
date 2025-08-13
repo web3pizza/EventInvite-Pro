@@ -6,6 +6,8 @@ import SignUp from './pages/SignUp'
 import Login from './pages/Login'
 import CreateWedding from './pages/CreateWedding'
 import WeddingPage from './pages/WeddingPage'
+import EditWedding from './pages/EditWedding'
+import RSVPManagement from './pages/RSVPManagement'
 import PhotoGallery from './pages/PhotoGallery'
 import './App.css'
 
@@ -23,6 +25,16 @@ function App() {
             </ProtectedRoute>
           } />
           <Route path="/wedding/:uniqueUrl" element={<WeddingPage />} />
+          <Route path="/wedding/:uniqueUrl/edit" element={
+            <ProtectedRoute>
+              <EditWedding />
+            </ProtectedRoute>
+          } />
+          <Route path="/wedding/:uniqueUrl/rsvps" element={
+            <ProtectedRoute>
+              <RSVPManagement />
+            </ProtectedRoute>
+          } />
           <Route path="/wedding/:uniqueUrl/gallery" element={<PhotoGallery />} />
         </Routes>
       </Router>

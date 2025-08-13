@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { Mail, Lock, ArrowLeft } from 'lucide-react'
+import { Mail, Lock, ArrowLeft, Users, Crown } from 'lucide-react'
 
 function SignUp() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const searchParams = new URLSearchParams(location.search)
+  const userType = searchParams.get('type') || 'host' // default to host
   const [email, setEmail] = useState('')
   const [otp, setOtp] = useState('')
   const [loading, setLoading] = useState(false)
@@ -50,8 +53,13 @@ function SignUp() {
 
       if (error) throw error
 
-      // Successfully signed up and logged in
-      navigate('/create')
+      // Successfully signed up and logged in - redirect based on user type
+      if (userType === 'host') {
+        navigate('/create')
+      } else {
+        // For guests, redirect to home or a guest dashboard
+        navigate('/')
+      }
     } catch (err) {
       setError(err.message || 'Invalid verification code')
     } finally {
@@ -88,10 +96,19 @@ function SignUp() {
       </Link>
 
       <div className="auth-card">
-        <h1>Sign Up</h1>
+        <div className="auth-header">
+          {userType === 'host' ? (
+            <Crown className="w-8 h-8 text-pink-500 mx-auto mb-2" />
+          ) : (
+            <Users className="w-8 h-8 text-pink-500 mx-auto mb-2" />
+          )}
+          <h1>{userType === 'host' ? 'Host Sign Up' : 'Guest Sign Up'}</h1>
+        </div>
         <p className="auth-subtitle">
           {step === 'email' 
-            ? 'Create your account to start planning your perfect wedding'
+            ? userType === 'host' 
+              ? 'Create your account to start planning your perfect wedding'
+              : 'Create your account to access wedding features'
             : 'Enter the 6-digit code sent to your email'
           }
         </p>

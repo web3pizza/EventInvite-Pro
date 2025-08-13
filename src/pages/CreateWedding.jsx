@@ -90,7 +90,8 @@ function CreateWedding() {
             wedding_time: formData.weddingTime,
             venue: formData.venue,
             photo_password: formData.photoPassword,
-            unique_url: uniqueUrl
+            unique_url: uniqueUrl,
+            user_id: user.id
           }
         ])
         .select()

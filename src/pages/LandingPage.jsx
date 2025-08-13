@@ -6,16 +6,21 @@ function LandingPage() {
 
   return (
     <>
-      {/* Header with Login button */}
+      {/* Header with Login buttons */}
       <header className="header">
         <div className="container">
           <div className="header-content">
             <div className="logo">
               <h2>EventInvite Pro</h2>
             </div>
-            <Link to="/login" className="login-btn">
-              Login
-            </Link>
+            <div className="header-buttons">
+              <Link to="/login?type=guest" className="login-btn secondary">
+                Guest Login
+              </Link>
+              <Link to="/login?type=host" className="login-btn">
+                Host Login
+              </Link>
+            </div>
           </div>
         </div>
       </header>
@@ -25,9 +30,14 @@ function LandingPage() {
         <div className="container">
           <h1>Plan Your Perfect Wedding</h1>
           <p>Create a beautiful wedding experience with easy RSVP management and photo sharing</p>
-          <Link to="/signup" className="hero-cta">
-            <button className="signup-btn">Sign Up</button>
-          </Link>
+          <div className="hero-buttons">
+            <Link to="/signup?type=host" className="hero-cta">
+              <button className="signup-btn">Create Wedding</button>
+            </Link>
+            <Link to="/signup?type=guest" className="hero-cta-secondary">
+              <button className="signup-btn secondary">I'm a Guest</button>
+            </Link>
+          </div>
         </div>
       </div>
 

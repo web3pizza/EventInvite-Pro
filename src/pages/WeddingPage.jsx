@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { useAuth } from '../contexts/AuthContext'
 import { format, isAfter, parseISO } from 'date-fns'
 import RSVPForm from '../components/RSVPForm'
 import PhotoUpload from '../components/PhotoUpload'
-import { Calendar, Clock, MapPin, Heart } from 'lucide-react'
+import { Calendar, Clock, MapPin, Heart, Settings, Users } from 'lucide-react'
 
 function WeddingPage() {
   const { uniqueUrl } = useParams()
+  const { user } = useAuth()
   const [wedding, setWedding] = useState(null)
   const [loading, setLoading] = useState(true)
   const [showPhotoUpload, setShowPhotoUpload] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
 
   useEffect(() => {
     fetchWedding()
@@ -27,6 +30,9 @@ function WeddingPage() {
       if (error) throw error
       
       setWedding(data)
+      
+      // Check if current user is the wedding owner
+      setIsOwner(user && data.user_id === user.id)
       
       // Check if wedding date has passed
       const weddingDateTime = new Date(`${data.wedding_date}T${data.wedding_time}`)
@@ -90,6 +96,29 @@ function WeddingPage() {
             )}
           </div>
         </div>
+
+        {/* Wedding Management Buttons - Only visible to wedding owner */}
+        {isOwner && (
+          <div className="card mb-8">
+            <h3 className="mb-4 text-center">Wedding Management</h3>
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Link 
+                to={`/wedding/${uniqueUrl}/edit`}
+                className="btn-secondary flex items-center gap-2"
+              >
+                <Settings className="w-4 h-4" />
+                Edit Wedding Details
+              </Link>
+              <Link 
+                to={`/wedding/${uniqueUrl}/rsvps`}
+                className="btn-primary flex items-center gap-2"
+              >
+                <Users className="w-4 h-4" />
+                View RSVPs
+              </Link>
+            </div>
+          </div>
+        )}
 
         {showPhotoUpload ? (
           <PhotoUpload wedding={wedding} />
